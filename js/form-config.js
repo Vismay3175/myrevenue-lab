@@ -1,20 +1,11 @@
 (function() {
-  var WEB3FORMS_KEY = "c8cf2541-41f7-46fd-890e-21359d497a58";
+  var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxU4OwGVFe8l1Q8pvV2aCrbXOdxvKsg_xezPS-BB_jtxAvX0jyJYVbCEypyDBdzrVUoAg/exec";
 
   document.querySelectorAll('form[action="https://api.web3forms.com/submit"]').forEach(function(form) {
+    form.action = GOOGLE_SCRIPT_URL;
+
     var wrapper = document.createElement("div");
     wrapper.style.display = "none";
-
-    var existing = form.querySelector('input[name="access_key"]');
-    if (existing) {
-      existing.value = WEB3FORMS_KEY;
-    } else {
-      var input = document.createElement("input");
-      input.type = "hidden";
-      input.name = "access_key";
-      input.value = WEB3FORMS_KEY;
-      wrapper.appendChild(input);
-    }
 
     var redirect = document.createElement("input");
     redirect.type = "hidden";
@@ -24,17 +15,11 @@
     wrapper.appendChild(redirect);
 
     var pageName = document.title.split("|")[0].trim() || "Website";
-    var subject = document.createElement("input");
-    subject.type = "hidden";
-    subject.name = "subject";
-    subject.value = "New Inquiry - RevenueLab (" + pageName + ")";
-    wrapper.appendChild(subject);
-
-    var fromName = document.createElement("input");
-    fromName.type = "hidden";
-    fromName.name = "from_name";
-    fromName.value = "RevenueLab Website";
-    wrapper.appendChild(fromName);
+    var pageSource = document.createElement("input");
+    pageSource.type = "hidden";
+    pageSource.name = "page_source";
+    pageSource.value = pageName;
+    wrapper.appendChild(pageSource);
 
     form.prepend(wrapper);
   });
