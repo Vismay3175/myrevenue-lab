@@ -26,6 +26,11 @@
     honeypot.innerHTML = '<input type="text" name="website" tabindex="-1" autocomplete="off">';
     form.appendChild(honeypot);
 
+    var notice = document.createElement("p");
+    notice.style.cssText = "font-size:11px;color:#94a3b8;margin-top:8px;text-align:center;line-height:1.4";
+    notice.innerHTML = 'This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" target="_blank" style="color:#64748b;text-decoration:underline">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" style="color:#64748b;text-decoration:underline">Terms of Service</a> apply.';
+    form.appendChild(notice);
+
     form.addEventListener("submit", function(e) {
       e.preventDefault();
 
